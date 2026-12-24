@@ -132,7 +132,7 @@ If a character was deleted on QBCore, their vehicles sometimes stayed behind. No
 SELECT v.id, v.plate, v.vehicle, v.citizenid
 FROM player_vehicles v
 LEFT JOIN players p ON p.citizenid = v.citizenid
-WHERE p.citizenid IS NULL;
+WHERE v.citizenid IS NOT NULL AND p.citizenid IS NULL;
 ```
 
 To delete them:
@@ -141,7 +141,7 @@ To delete them:
 DELETE v
 FROM player_vehicles v
 LEFT JOIN players p ON p.citizenid = v.citizenid
-WHERE p.citizenid IS NULL;
+WHERE v.citizenid IS NOT NULL AND p.citizenid IS NULL;
 ```
 
 Then run the big block from this step again.
