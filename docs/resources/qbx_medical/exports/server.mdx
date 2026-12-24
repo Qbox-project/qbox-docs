@@ -1,0 +1,95 @@
+---
+title: Server Exports
+sidebar_label: server
+keywords: [qbox, fivem, qbx_medical, exports]
+description: Documentation for server-side exports in the qbx_medical resource. These exports revive and heal players, read their injuries and hook into respawning.
+---
+
+# Server Exports
+
+## Revive
+
+Revives a player, heals all of their injuries and fills their health, hunger and thirst. Also works on players who are alive.
+
+```lua
+exports.qbx_medical:Revive(player)
+```
+
+- player: `number | Player` player id, player object, or `-1` for everyone
+
+## Heal
+
+Heals all injuries, stops the bleeding and fills hunger and thirst.
+Does not revive the player or change their health.
+
+```lua
+exports.qbx_medical:Heal(source)
+```
+
+- source: `number` player id, or `-1` for everyone
+
+## HealPartially
+
+Heals injuries with a severity of 2 or lower and stops the bleeding if the bleed level is 2 or lower.
+
+```lua
+exports.qbx_medical:HealPartially(source)
+```
+
+- source: `number` player id, or `-1` for everyone
+
+## ResetHungerAndThirst
+
+Fills the player's hunger and thirst.
+
+```lua
+exports.qbx_medical:ResetHungerAndThirst(player)
+```
+
+- player: `number | Player` player id, player object, or `-1` for everyone
+
+## GetPlayerStatus
+
+Returns the player's injuries and bleeding as text that can be shown to other players.
+
+```lua
+exports.qbx_medical:GetPlayerStatus(source)
+```
+
+- source: `number`
+
+Return:
+
+- status: `table`
+    - injuries: `string[]` body part and severity of each injury
+    - bleedLevel: `number` from 0 to 4
+    - bleedState?: `string` description of the bleed level, nil if the player is not bleeding
+    - damageCauses: `table<number, true>` set of the weapon hashes that caused the injuries
+
+## registerHook
+
+Registers a function that runs before a dead player respawns. Return false to stop the respawn.
+See [hooks](/resources/qbx_core/modules/hooks) for more information.
+
+```lua
+exports.qbx_medical:registerHook('respawn', function(payload)
+    return true
+end)
+```
+
+- payload: `table`
+    - source: `number`
+
+Return:
+
+- hookId: `number`
+
+## removeHooks
+
+Removes a hook by its id, or every hook registered by your resource if no id is given.
+
+```lua
+exports.qbx_medical:removeHooks(hookId)
+```
+
+- hookId?: `number`

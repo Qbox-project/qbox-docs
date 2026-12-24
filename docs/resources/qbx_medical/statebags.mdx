@@ -1,0 +1,36 @@
+---
+title: State Bags
+sidebar_label: state bags
+keywords: [qbox, fivem, qbx_medical, state bags]
+description: Documentation for the player state bags set by the qbx_medical resource, which hold the death state, bleed level and injuries of every player.
+---
+
+# State Bags
+
+These values are set on the player's state and can be read on the client and the server.
+
+:::warning
+  Do not set these values from other scripts. Use the exports instead.
+:::
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `qbx_medical:deathState` | `number` | `1` alive, `2` last stand, `3` dead |
+| `isDead` | `boolean` | true in last stand and when dead |
+| `qbx_medical:bleedLevel` | `number` | From `0`, not bleeding, to `4` |
+| `qbx_medical:injuries:<bodyPart>` | `table?` | Injury of that body part, nil if it is not injured |
+
+```lua
+local state = Player(source).state
+local isInLastStand = state['qbx_medical:deathState'] == 2
+local headInjury = state['qbx_medical:injuries:HEAD']
+```
+
+An injury has these fields:
+
+- severity: `number` from 1 to 4
+- weaponHash: `number`
+
+The body parts are `HEAD`, `NECK`, `SPINE`, `UPPER_BODY`, `LOWER_BODY`, `LARM`, `LHAND`, `LFINGER`, `LLEG`, `LFOOT`, `RARM`, `RHAND`, `RFINGER`, `RLEG` and `RFOOT`.
+
+The death state is also saved in the player's metadata as `isdead` and `inlaststand`. The bleed level and injuries are not saved.

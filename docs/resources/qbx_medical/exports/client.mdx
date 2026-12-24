@@ -1,0 +1,231 @@
+---
+title: Client Exports
+sidebar_label: client
+keywords: [qbox, fivem, qbx_medical, exports]
+description: Documentation for client-side exports in the qbx_medical resource. These exports read and change the local player's death state, respawn timers, injuries and bleeding.
+---
+
+# Client Exports
+
+All client exports act on the local player.
+
+## Death and Last Stand
+
+### IsDead
+
+Returns whether the player is dead. Returns false while the player is in last stand.
+
+```lua
+exports.qbx_medical:IsDead()
+```
+
+Return:
+
+- isDead: `boolean`
+
+### IsLaststand
+
+Returns whether the player is in last stand.
+
+```lua
+exports.qbx_medical:IsLaststand()
+```
+
+Return:
+
+- isLaststand: `boolean`
+
+### StartLastStand
+
+Puts the player in last stand. Does nothing if the player is already in last stand.
+
+```lua
+exports.qbx_medical:StartLastStand(attacker, weapon)
+```
+
+- attacker?: `number` entity that downed the player
+- weapon?: `number` weapon hash
+
+### KillPlayer
+
+Kills the player without going through last stand.
+Does not return until the player respawns or is revived, so call it from its own thread.
+
+```lua
+CreateThread(function()
+    local respawnTime = 300
+    exports.qbx_medical:IncrementDeathTime(respawnTime - exports.qbx_medical:GetDeathTime())
+    exports.qbx_medical:KillPlayer(attacker, weapon)
+end)
+```
+
+- attacker?: `number` entity that killed the player
+- weapon?: `number` weapon hash
+
+:::note
+  This export does not start the respawn countdown. Without time on it, the player respawns right away.
+:::
+
+### GetDeathTime
+
+Returns the time in seconds until a dead player respawns automatically.
+
+```lua
+exports.qbx_medical:GetDeathTime()
+```
+
+Return:
+
+- seconds: `number`
+
+### IncrementDeathTime
+
+Adds time to the respawn countdown. Use a negative number to remove time.
+
+```lua
+exports.qbx_medical:IncrementDeathTime(seconds)
+```
+
+- seconds: `number`
+
+### GetLaststandTime
+
+Returns the time in seconds until a player in last stand bleeds out.
+
+```lua
+exports.qbx_medical:GetLaststandTime()
+```
+
+Return:
+
+- seconds: `number`
+
+### IncrementLaststandTime
+
+Adds time to the last stand countdown. Use a negative number to remove time.
+
+```lua
+exports.qbx_medical:IncrementLaststandTime(seconds)
+```
+
+- seconds: `number`
+
+### AllowRespawn
+
+Lets a dead player respawn again after DisableRespawn was used.
+
+```lua
+exports.qbx_medical:AllowRespawn()
+```
+
+### DisableRespawn
+
+Stops a dead player from respawning, both by holding the key and when the countdown ends.
+
+```lua
+exports.qbx_medical:DisableRespawn()
+```
+
+### PlayDeadAnimation
+
+Plays the death animation that fits the player, depending on whether they are in a vehicle or handcuffed.
+
+```lua
+exports.qbx_medical:PlayDeadAnimation()
+```
+
+### GetRespawnHoldTimeDeprecated
+
+Returns how many more seconds the respawn key has to be held. Deprecated, do not use it in new resources.
+
+```lua
+exports.qbx_medical:GetRespawnHoldTimeDeprecated()
+```
+
+Return:
+
+- seconds: `number`
+
+## Injuries and Bleeding
+
+### ResetMinorInjuries
+
+Heals injuries with a severity of 2 or lower and stops the bleeding if the bleed level is 2 or lower.
+
+```lua
+exports.qbx_medical:ResetMinorInjuries()
+```
+
+### RemoveBleed
+
+Lowers the bleed level. It never goes below 0.
+
+```lua
+exports.qbx_medical:RemoveBleed(level)
+```
+
+- level: `number` how many levels to remove
+
+### SendBleedAlert
+
+Notifies the player of their bleeding. Does nothing if they are dead or not bleeding.
+
+```lua
+exports.qbx_medical:SendBleedAlert()
+```
+
+### MakePedLimp
+
+Makes the player limp and unable to sprint. Does nothing unless an injured body part causes a limp.
+
+```lua
+exports.qbx_medical:MakePedLimp()
+```
+
+### MakePlayerBlackout
+
+Fades the screen out and makes the player fall over if they are on foot. Returns when the screen starts to fade in.
+
+```lua
+exports.qbx_medical:MakePlayerBlackout()
+```
+
+### MakePlayerFadeOut
+
+Fades the screen out and in again.
+
+```lua
+exports.qbx_medical:MakePlayerFadeOut()
+```
+
+### EnableBleeding
+
+Turns the bleeding system back on after DisableBleeding was used.
+
+```lua
+exports.qbx_medical:EnableBleeding()
+```
+
+### DisableBleeding
+
+Pauses bleeding. The player keeps their bleed level, but it does not get worse over time, cause damage or make them black out. New wounds can still raise it.
+
+```lua
+exports.qbx_medical:DisableBleeding()
+```
+
+### EnableDamageEffects
+
+Turns the side effects of injuries back on after DisableDamageEffects was used.
+
+```lua
+exports.qbx_medical:EnableDamageEffects()
+```
+
+### DisableDamageEffects
+
+Turns off the random side effects of head, arm and leg injuries.
+
+```lua
+exports.qbx_medical:DisableDamageEffects()
+```
