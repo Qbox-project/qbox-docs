@@ -1,0 +1,60 @@
+---
+title: Client Events
+sidebar_label: client
+keywords: [qbox, fivem, qbx_medical, events]
+description: Documentation for client-side events in the qbx_medical resource. These events tell when the local player is downed, dies, is revived or is healed.
+---
+
+# Client Events
+
+:::warning
+  These events **MUST NOT** be triggered by any other scripts.
+:::
+
+:::info
+  onPlayerLaststand and onPlayerDied are also triggered when a character is loaded in that state.
+:::
+
+## Non-Networked Events
+
+### onPlayerLaststand
+
+Triggered when the player enters last stand.
+
+```lua
+AddEventHandler('qbx_medical:client:onPlayerLaststand', function(attacker, weapon) end)
+```
+
+- attacker?: `number` entity that downed the player, nil if unknown
+- weapon?: `number` weapon hash, nil if unknown
+
+### onPlayerDied
+
+Triggered when the player dies. Both parameters are nil if the player bled out.
+
+```lua
+AddEventHandler('qbx_medical:client:onPlayerDied', function(attacker, weapon) end)
+```
+
+- attacker?: `number` entity that killed the player, nil if unknown
+- weapon?: `number` weapon hash, nil if unknown
+
+## Networked Events
+
+### playerRevived
+
+Triggered when the player is revived.
+
+```lua
+RegisterNetEvent('qbx_medical:client:playerRevived', function() end)
+```
+
+### heal
+
+Triggered when the player's injuries are healed.
+
+```lua
+RegisterNetEvent('qbx_medical:client:heal', function(type) end)
+```
+
+- type: `'full' | 'partial'`

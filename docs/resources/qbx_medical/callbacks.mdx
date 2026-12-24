@@ -1,0 +1,24 @@
+---
+title: Client Callbacks
+sidebar_label: callbacks
+keywords: [qbox, fivem, qbx_medical, callbacks]
+description: Documentation for the callbacks in the qbx_medical resource that can be called from the server.
+---
+
+# Client Callbacks
+
+Called from the server.
+
+## killPlayer
+
+Sets the player's health to 0. A player who is alive enters last stand, and a player in last stand dies.
+
+```lua
+lib.callback.await('qbx_medical:client:killPlayer', source)
+```
+
+- source: `number`
+
+:::note
+  The `respawn`, `setArmor` and `log` server callbacks are only meant for qbx_medical itself.
+:::

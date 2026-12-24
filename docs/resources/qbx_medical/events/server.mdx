@@ -1,0 +1,64 @@
+---
+title: Server Events
+sidebar_label: server
+keywords: [qbox, fivem, qbx_medical, events]
+description: Documentation for server-side events in the qbx_medical resource. These events tell when a player is downed, dies or respawns.
+---
+
+# Server Events
+
+:::warning
+  These events **MUST NOT** be triggered by any other scripts.
+:::
+
+## Non-Networked Events
+
+### playerRespawned
+
+Triggered when a dead player respawns. Not triggered when a player is revived.
+
+```lua
+AddEventHandler('qbx_medical:server:playerRespawned', function(source) end)
+```
+
+- source: `number`
+
+## Networked Events
+
+These events are sent by the client of the player they are about, which is available as `source`.
+
+:::warning
+  A cheater can send these events at any time. Check the player's [death state](../statebags.mdx) before acting on them.
+  The attacker is an entity handle from the player's client and cannot be used on the server.
+:::
+
+### onPlayerLaststand
+
+Triggered when a player enters last stand, or loads a character that is in last stand.
+
+```lua
+RegisterNetEvent('qbx_medical:server:onPlayerLaststand', function(attacker, weapon) end)
+```
+
+- attacker?: `number`
+- weapon?: `number` weapon hash
+
+### onPlayerLaststandEnd
+
+Triggered when a player leaves last stand, either because they died or because they were revived.
+Also triggered when a dead player is revived.
+
+```lua
+RegisterNetEvent('qbx_medical:server:onPlayerLaststandEnd', function() end)
+```
+
+### onPlayerDied
+
+Triggered when a player dies, or loads a character that is dead.
+
+```lua
+RegisterNetEvent('qbx_medical:server:onPlayerDied', function(attacker, weapon) end)
+```
+
+- attacker?: `number`
+- weapon?: `number` weapon hash
