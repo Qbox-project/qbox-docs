@@ -10,6 +10,7 @@ description: Documentation for server-side exports available in the qbx_garages 
 ## RegisterGarage
 
 Registers a garage at runtime. This is an alternative to defining them in the qbx_garages config.
+If a garage with this name already exists, it is replaced.
 
 ```lua
 exports.qbx_garages:RegisterGarage(name, config)
