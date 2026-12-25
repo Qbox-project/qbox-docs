@@ -71,6 +71,9 @@ Return:
 Registers a function that runs before a dead player respawns. Return false to stop the respawn.
 See [hooks](/resources/qbx_core/modules/hooks) for more information.
 
+After a refusal the player stays dead and can try again, so the function can run more than once per death.
+Once the respawn countdown has ended, the player's game tries again every 30 seconds.
+
 ```lua
 exports.qbx_medical:registerHook('respawn', function(payload)
     return true

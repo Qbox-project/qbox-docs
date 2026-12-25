@@ -53,8 +53,6 @@ Does not return until the player respawns or is revived, so call it from its own
 
 ```lua
 CreateThread(function()
-    local respawnTime = 300
-    exports.qbx_medical:IncrementDeathTime(respawnTime - exports.qbx_medical:GetDeathTime())
     exports.qbx_medical:KillPlayer(attacker, weapon)
 end)
 ```
@@ -62,9 +60,15 @@ end)
 - attacker?: `number` entity that killed the player
 - weapon?: `number` weapon hash
 
-:::note
-  This export does not start the respawn countdown. Without time on it, the player respawns right away.
-:::
+The respawn countdown starts with `deathTime` from `config/client.lua`. For another time, set the countdown first. It has to be at least 1 second:
+
+```lua
+CreateThread(function()
+    local respawnTime = 60
+    exports.qbx_medical:IncrementDeathTime(respawnTime - exports.qbx_medical:GetDeathTime())
+    exports.qbx_medical:KillPlayer(attacker, weapon)
+end)
+```
 
 ### GetDeathTime
 
