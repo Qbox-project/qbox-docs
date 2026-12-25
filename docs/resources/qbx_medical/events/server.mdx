@@ -23,6 +23,9 @@ AddEventHandler('qbx_medical:server:playerRespawned', function(source) end)
 
 - source: `number`
 
+If your handler has no place to put the player, call `CancelEvent()`. The player then stays dead and can respawn again later.
+Call it before anything that waits, such as `Wait` or a database query. After that it has no effect.
+
 ## Networked Events
 
 These events are sent by the client of the player they are about, which is available as `source`.
