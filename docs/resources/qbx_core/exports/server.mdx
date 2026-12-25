@@ -53,7 +53,7 @@ Returns:
 
 ## RemoveJob
 
-Removes the given job.
+Removes the given job. Players who have it become unemployed until they get another job, but it stays stored: if a job with the same name is created again, they get it back with their grade. Use [RemovePlayerFromJob](#removeplayerfromjob) to take it from them for good.
 
 :::warning
 This is a runtime-only change. This won't persist across restarts and won't modify files.
@@ -86,7 +86,7 @@ exports.qbx_core:CreateGangs(gangs)
 
 ## RemoveGang
 
-Removes the given gang.
+Removes the given gang. Players who have it are without a gang until they get another one, but it stays stored: if a gang with the same name is created again, they get it back with their grade. Use [RemovePlayerFromGang](#removeplayerfromgang) to take it from them for good.
 
 :::warning
 This is a runtime-only change. This won't persist across restarts and won't modify files.
@@ -220,7 +220,7 @@ Returns: [`PlayerData[]`](../types/player.mdx#playerdata)
 
 ## SetPlayerData
 
-Sets a specific players PlayerData key to a new value.
+Sets a specific players PlayerData key to a new value. To change a job or gang, use [SetPlayerPrimaryJob](#setplayerprimaryjob), [RemovePlayerFromJob](#removeplayerfromjob) and the same functions for gangs instead, which also update the memberships.
 
 ```lua
 exports.qbx_core:SetPlayerData(identifier, key, value)

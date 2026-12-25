@@ -116,7 +116,7 @@ Extends [`PlayerEntity`](#playerentity)
   - name: `string`
   - level: `number`
 - unregistered?: [`PlayerJob`](#playerjob)
-  - The player's saved job, if it is not registered. The other fields then belong to `unemployed`.
+  - The player's saved job, for as long as the job or the saved grade is not registered. The other fields then belong to grade 0 of the job or, without one, to `unemployed`.
 
 ## PlayerGang
 
@@ -129,4 +129,4 @@ Extends [`PlayerEntity`](#playerentity)
   - name: `string`
   - level: `number`
 - unregistered?: [`PlayerGang`](#playergang)
-  - The player's saved gang, if it is not registered. The other fields then belong to `none`.
+  - The player's saved gang, for as long as the gang or the saved grade is not registered. The other fields then belong to grade 0 of the gang or, without one, to `none`.
