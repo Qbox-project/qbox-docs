@@ -9,7 +9,7 @@ description: Documentation for server-side exports in the qbx_vehicles resource.
 
 ## CreatePlayerVehicle
 
-Sets the owner of the vehicle, or if citizenid is nil, sets the vehicle to have no owner.
+Creates a vehicle in the database. If citizenid is nil, the vehicle has no owner.
 
 ```lua
 exports.qbx_vehicles:CreatePlayerVehicle(request)
@@ -26,7 +26,10 @@ Returns:
 - vehicleId?: `integer`
 - errorResult?: `{code: string, message: string}`
 
-Error Codes: N/A
+Error Codes:
+
+- duplicate_plate: another vehicle already has the plate given in `props`
+- hook_cancelled: a [createPlayerVehicle](./hooks.mdx#createplayervehicle) hook returned false
 
 ## DeletePlayerVehicles
 
@@ -99,7 +102,33 @@ Returns:
 - success: `boolean`
 - errorResult?: `{code: string, message: string}`
 
-Error Codes: N/A
+Error Codes:
+
+- hook_cancelled: a [changeVehicleOwner](./hooks.mdx#changevehicleowner) hook returned false
+
+## TransferPlayerVehicle
+
+Gives the vehicle to another character, but only if it still belongs to `oldCitizenid` once the hooks have run.
+Use it when something is paid for the vehicle, so that the same vehicle cannot be sold twice.
+
+```lua
+exports.qbx_vehicles:TransferPlayerVehicle(vehicleId, oldCitizenid, newCitizenid, state)
+```
+
+- vehicleId: `integer`
+- oldCitizenid: `string`
+- newCitizenid: `string`
+- state?: [VehicleState](#vehiclestate) if given, the vehicle must also be in this state
+
+Returns:
+
+- success: `boolean`
+- errorResult?: `{code: string, message: string}`
+
+Error Codes:
+
+- hook_cancelled: a [changeVehicleOwner](./hooks.mdx#changevehicleowner) hook returned false
+- vehicle_changed: the vehicle does not belong to `oldCitizenid` any more or is in another state
 
 ## GetVehicleIdByPlate
 
