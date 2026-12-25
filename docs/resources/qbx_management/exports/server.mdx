@@ -14,6 +14,7 @@ Creates a boss menu.
 :::warning
   This is a runtime-only change.
   This won't persist across restarts and won't modify files.
+  The menu is also removed when the resource that created it stops.
 :::
 
 ```lua
@@ -28,3 +29,21 @@ exports.qbx_management:RegisterBossMenu(menuInfo)
     - Default: `vec3(1.5, 1.5, 1.5)`
   - rotation?: `number`
     - Default: `0.0`
+
+Returns:
+
+- menuId: `integer`
+
+## RemoveBossMenu
+
+Removes a boss menu that the calling resource created with [RegisterBossMenu](#registerbossmenu).
+
+```lua
+exports.qbx_management:RemoveBossMenu(menuId)
+```
+
+- menuId: `integer`
+
+Returns:
+
+- success: `boolean` false if the calling resource has no menu with this id
