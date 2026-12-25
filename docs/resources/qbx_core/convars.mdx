@@ -131,6 +131,7 @@ Type: `boolean`
 ## enableVehiclePersistence
 
 When enabled, player owned vehicles deleted by the server which have persistence enabled on them (either via having spawned using `qbx.spawnVehicle` or through `exports.qbx_core:EnablePersistence`), will be respawned with the same properties as when the vehicle was deleted.
+The server must know which vehicle it is: pass the stored `props` to `qbx.spawnVehicle` or set the `vehicleid` state on the server.
 This is a fix to a FiveM bug which can result in vehicles randomly being deleted; ensuring that vehicles that players leave, will be there when they return.
 
 ```lua
@@ -141,7 +142,7 @@ Type: `boolean`
 
 ## vehiclePersistenceType
 
-When set to "full", will also spawn back player owned vehicles after server restarts.
+When set to "full", will also spawn back player owned vehicles after server restarts. Needs a qbx_vehicles newer than v1.4.2.
 
 ```lua
 setr qbx:vehiclePersistenceType "semi"

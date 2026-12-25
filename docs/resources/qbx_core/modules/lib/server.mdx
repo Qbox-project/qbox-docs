@@ -9,7 +9,7 @@ description: Documentation for server-side library functions in the qbx_core res
 
 ## spawnVehicle
 
-Creates a vehicle on the server-side and returns its net ID. If this is a player owned vehicle, and the persistence convar is enabled, the spawned vehicle will be persisted.
+Creates a vehicle on the server-side and returns its net ID. If the persistence convar is enabled, a player owned vehicle is persisted. For this, pass its stored `props` or set its `vehicleid` state on the server.
 
 ```lua
 qbx.spawnVehicle(params)
