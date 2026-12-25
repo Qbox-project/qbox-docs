@@ -61,6 +61,7 @@ Extends [`PlayerEntity`](#playerentity)
   - isdead: `boolean`
   - inlaststand: `boolean`
   - ishandcuffed: `boolean`
+    - `qbx_police` only accepts changes from the server. To take the cuffs off from another resource, use `exports.qbx_core:SetMetadata(source, 'ishandcuffed', false)` there.
   - tracker: `boolean`
   - injail: `number`
   - jailitems: `table`
