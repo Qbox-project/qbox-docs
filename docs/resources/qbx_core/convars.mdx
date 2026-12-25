@@ -98,10 +98,12 @@ Type: `boolean`
 
 ## cleanPlayerGroups
 
-Controls if the `player_groups` SQL table is automatically cleaned of invalid groups (jobs/gangs) on startup.
+Controls if the `player_groups` SQL table is automatically cleaned of invalid groups (jobs/gangs) after the server has started.
+
+The table is cleaned once no resource has started for 5 minutes. Resources must register their jobs and gangs within that time.
 
 ```lua
-set qbx:cleanPlayerGroups "true"
+set qbx:cleanPlayerGroups "false"
 ```
 
 Type: `boolean`

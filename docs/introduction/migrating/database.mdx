@@ -333,7 +333,7 @@ GROUP BY JSON_VALUE(p.gang, '$.name');
 ```
 
 :::warning[Get your jobs and gangs right first]
-In the recipe's `server.cfg`, `qbx:cleanPlayerGroups` is `true`. Every time the server starts, it removes jobs, gangs and grades from `player_groups` that aren't in your files. If you forgot a job, the characters who had it lose it from that list. Fix the file and run `convertjobs` again.
+In the recipe's `server.cfg`, `qbx:cleanPlayerGroups` is `true`. A few minutes after every server start, it removes jobs, gangs and grades from `player_groups` that aren't in your files and that no resource has registered. If you forgot a job, the characters who had it lose it from that list. Fix the file and run `convertjobs` again.
 :::
 
 <details>
