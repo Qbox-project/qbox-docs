@@ -143,7 +143,7 @@ add_principal group.god group.admin
 add_principal identifier.fivem:1234567 group.god
 ```
 
-**Opting in.** qbx_core's admin commands, such as `/setjob` and `/givemoney`, only work after an admin types `/optin` in the chat once. This stops admins from using admin commands by accident. To turn it off, open `qbx_core/config/server.lua`, find `requireOptIn` and set it to `false`.
+**Opting in.** qbx_core's admin commands, such as `/setjob` and `/givemoney`, and the admin menu (`/admin`) only work after an admin types `/optin` in the chat, once per character. This stops admins from using them by accident. To turn it off, open `qbx_core/config/server.lua`, find `requireOptIn` and set it to `false`. Moderators can use the admin menu without `/optin`.
 
 ## Jobs and gangs {#jobs-and-gangs}
 
@@ -206,7 +206,7 @@ return {
 /setjob me police 4
 ```
 
-The job should show up, with the right grade name. `/optin` and the admin commands only work for `group.admin`, so do these checks with an admin account. Moderators getting "no permission" is expected.
+The job should show up, with the right grade name. `/optin` and qbx_core's admin commands only work for `group.admin`, so do these checks with an admin account. Moderators getting "no permission" is expected.
 
 ## Items {#items}
 
