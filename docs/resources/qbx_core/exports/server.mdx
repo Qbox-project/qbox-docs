@@ -604,7 +604,7 @@ exports.qbx_core:Save(source)
 
 ## SaveOffline
 
-Saves the given PlayerData to the database.
+Saves the given PlayerData to the database. Does not wait for the database, so it also works while a resource stops.
 
 ```lua
 exports.qbx_core:SaveOffline(playerData)
@@ -614,7 +614,10 @@ exports.qbx_core:SaveOffline(playerData)
 
 Returns:
 
-- success: `boolean`
+- started: `boolean`
+  - `false` if no PlayerData was given. A save that fails later is only reported in the server console.
+
+To change the money of an offline character and know if it was saved, use [`AddMoney`](#addmoney) or [`RemoveMoney`](#removemoney) with the citizenid.
 
 ## DeleteCharacter
 
