@@ -184,14 +184,13 @@ If a file shows an error, stop and ask in the [Qbox Discord](https://discord.gg/
 
 ## 4. Fix vehicles {#fix-vehicles}
 
-**Add two missing columns.** Qbox needs them, but its SQL only creates them for brand-new tables. Run:
+**Add a missing column.** Qbox needs it, but its SQL only creates it for brand-new tables. Run:
 
 ```sql
-ALTER TABLE `player_vehicles` ADD COLUMN IF NOT EXISTS `coords` text DEFAULT NULL;
 ALTER TABLE `players` ADD COLUMN IF NOT EXISTS `phone_number` varchar(20) DEFAULT NULL;
 ```
 
-Without `coords`, garages don't work. Without `phone_number`, phone numbers aren't saved.
+Without `phone_number`, phone numbers aren't saved.
 
 ### Vehicles that were never parked
 
