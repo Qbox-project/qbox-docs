@@ -27,7 +27,8 @@ lib.callback.await('qbx_garages:server:getGarageVehicles', false, garageName)
 
 ## isParkable
 
-Returns true if the player can access the garage and the vehicle matches the garage filters
+Returns true if the player can access the garage and the vehicle matches the garage filters.
+The player must be at the wheel, at a drop-off point of the garage.
 
 ```lua
 lib.callback.await('qbx_garages:server:isParkable', false, garageName, netId)
@@ -35,7 +36,8 @@ lib.callback.await('qbx_garages:server:isParkable', false, garageName, netId)
 
 ## parkVehicle
 
-Stores the vehicle in the garage and deletes the entity from the world
+Stores the vehicle in the garage and deletes the entity from the world. Returns true if the vehicle was stored.
+Call [isParkable](#isparkable) first each time: it must have returned true for the same vehicle and garage in the last 15 seconds.
 
 ```lua
 lib.callback.await('qbx_garages:server:parkVehicle', false, netId, props, garageName)
