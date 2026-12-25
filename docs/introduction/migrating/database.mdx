@@ -261,7 +261,7 @@ WHERE `account_type` IN ('job', 'gang')
 ON DUPLICATE KEY UPDATE `amount` = VALUES(`amount`);
 ```
 
-If HeidiSQL says that `bank_accounts` doesn't exist, your QBCore is older and kept these balances in a `management_funds` table. Run this instead:
+If HeidiSQL says that `bank_accounts` doesn't exist or that the column `account_name` is unknown, your QBCore is older and kept these balances in a `management_funds` table. Run this instead:
 
 ```sql
 INSERT INTO `bank_accounts_new` (`id`, `amount`, `transactions`, `auth`, `isFrozen`, `creator`)
@@ -269,6 +269,8 @@ SELECT `job_name`, `amount`, '[]', '[]', 0, NULL
 FROM `management_funds`
 ON DUPLICATE KEY UPDATE `amount` = VALUES(`amount`);
 ```
+
+If `management_funds` doesn't exist either, skip this step. These accounts then start at $0.
 
 **How to check it worked:** QBCore's table is still in your copy, so you can compare both. Run these two queries one after the other:
 
