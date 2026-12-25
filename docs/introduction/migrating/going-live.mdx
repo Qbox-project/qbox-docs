@@ -167,7 +167,7 @@ Anything players did on Qbox in the meantime is lost, because there is no way to
 | `Foreign key constraint is incorrectly formed` (errno 150) when running SQL | Your tables use different collations | Do [Fix the collation](/migrating/database#fix-the-collation) first |
 | `Access denied for user` in the console | The password in `mysql_connection_string` is wrong | Check the user and password, see [Connect to your database server](/migrating/basics#connect-to-your-database-server) |
 | `Unknown database` in the console | The database name in `mysql_connection_string` doesn't exist | Check the spelling against the list in HeidiSQL |
-| `Unknown column 'coords'` | The vehicle columns are missing | Do [Fix vehicles](/migrating/database#fix-vehicles) |
+| `Could not add the column coords to player_vehicles` | The database user may not change tables | Run the SQL line that the console shows below the message, then restart the server |
 | `Table '...player_groups' doesn't exist` | The Qbox SQL wasn't run | Do [Run the Qbox SQL](/migrating/database#run-the-qbox-sql) |
 | `'}' expected` or `unexpected symbol near` in a `.lua` file | A typo in a config file you edited, often a missing comma | Open the file at the line number from the error. See [Editing Lua config files](/migrating/basics#editing-lua-config-files) |
 | `Unemployed job not found. Does it exist in shared/jobs.lua?` | Your jobs file has no `unemployed` job | Put the `unemployed` job back. qbx_core also needs the `none` gang |
