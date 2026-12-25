@@ -26,7 +26,8 @@ exports.qbx_garages:SetVehicleGarage(vehicleId, garageName)
 
 ## SetVehicleDepotPrice
 
-Sets the price to take the car out of the depot
+Sets the price to take the car out of the depot. Only works for vehicles that are out or impounded.
+A vehicle that is out with a price of 0 costs the fee from `calculateImpoundFee` in `config/server.lua`.
 
 ```lua
 exports.qbx_garages:SetVehicleDepotPrice(vehicleId, depotPrice)
